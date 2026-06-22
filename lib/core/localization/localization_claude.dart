@@ -106,6 +106,13 @@ class AppLocalizations {
   String get submitRating => _t('إرسال التقييم', 'Submit Rating');
   String get addComment => _t('أضف تعليقاً (اختياري)', 'Add a comment (optional)');
   String get noRatingsYet => _t('لا توجد تقييمات بعد', 'No ratings yet');
+  String get selectRatingFirst => _t('الرجاء تحديد عدد النجوم أولاً', 'Please select a star rating first');
+  String get writeFeedbackHint => _t('اكتب تعليقك هنا...', 'Write your feedback here...');
+  String get tagCleanVehicle => _t('سيارة نظيفة', 'Clean vehicle');
+  String get tagGreatRoute => _t('مسار ممتاز', 'Great route');
+  String get tagFriendlyService => _t('خدمة ودية', 'Friendly service');
+  String get tagSafeDriver => _t('قيادة آمنة', 'Safe driving');
+  String get tagProfessional => _t('محترف', 'Professional');
 
   // ── Navigation ────────────────────────────────────────────────────────────
   String get home => _t('الرئيسية', 'Home');
@@ -172,6 +179,76 @@ class AppLocalizations {
   String get passwordsDoNotMatch => _t('كلمتا المرور غير متطابقتين', 'Passwords do not match');
   String get invalidPhone => _t('رقم الهاتف غير صالح', 'Invalid phone number');
   String get enterValidOtp => _t('أدخل رمز التحقق كاملاً', 'Please enter the complete verification code');
+
+  // ── Notifications ─────────────────────────────────────────────────────────
+  String get markAllRead => _t('تحديد الكل كمقروء', 'Mark all as read');
+  String get noNotificationsYet => _t('لا توجد إشعارات بعد', 'No notifications yet');
+
+  // ── Chat ─────────────────────────────────────────────────────────────────
+  String get typeMessage => _t('اكتب رسالة...', 'Type a message...');
+  String get activeNow => _t('نشط الآن', 'Active now');
+  String get send => _t('إرسال', 'Send');
+
+  // ── Active Ride ───────────────────────────────────────────────────────────
+  String get onTheWay => _t('في الطريق', 'On the way');
+  String get arrivingIn => _t('الوصول خلال', 'Arriving in');
+  String get message => _t('رسالة', 'Message');
+  String get call => _t('اتصال', 'Call');
+  String get liveTracking => _t('تتبع مباشر', 'LIVE');
+  String get endTrip => _t('إنهاء الرحلة', 'End Trip');
+  String get payment => _t('الدفع', 'Payment');
+  String get driver => _t('السائق', 'Driver');
+
+  // ── Trip Completed ────────────────────────────────────────────────────────
+  String get tripCompleted => _t('اكتملت الرحلة', 'Trip Completed');
+  String get finalFare => _t('الأجرة النهائية', 'Final Fare');
+  String get viewReceipt => _t('عرض الإيصال', 'View Receipt');
+  String get howWasYourRide => _t('كيف كانت رحلتك؟', 'How was your ride?');
+  String get whatWentWell => _t('ما الذي سار بشكل جيد؟', 'What went well?');
+
+  // ── Profile extras ────────────────────────────────────────────────────────
+  String get totalSpending => _t('إجمالي الإنفاق', 'Total Spending');
+  String get inviteFriends => _t('دعوة الأصدقاء', 'Invite Friends');
+  String get support => _t('الدعم', 'Support');
+  String get accountSettings => _t('إعدادات الحساب', 'Account Settings');
+  String get changePassword => _t('تغيير كلمة المرور', 'Change Password');
+  String get paymentMethods => _t('طرق الدفع', 'Payment Methods');
+  String get tapToChangePhoto => _t('اضغط للتغيير', 'Tap icon to change photo');
+  String get emailVerificationSent => _t('تم إرسال رابط التحقق إلى بريدك الجديد', 'Verification link sent to your new email');
+  String get passwordUpdated => _t('تم تغيير كلمة المرور بنجاح', 'Password changed successfully');
+  String get emailChangeNote => _t('سيتم إرسال رابط تأكيد إلى بريدك الجديد', 'A confirmation link will be sent to your new email');
+
+  // ── Location Picker ───────────────────────────────────────────────────────
+  String get selectPickup => _t('اختر موقع الانطلاق', 'Select Pickup');
+  String get selectDestination => _t('اختر الوجهة', 'Select Destination');
+  String get confirmLocation => _t('تأكيد الموقع', 'Confirm Location');
+  String get searchPlacesHint => _t('ابحث عن مكان...', 'Search for a place...');
+  String get moveMapToSelect => _t('حرك الخريطة لتحديد موقعك', 'Move map to select location');
+  String get myLocation => _t('موقعي', 'My Location');
+  String get gettingLocation => _t('جارٍ تحديد موقعك...', 'Getting your location...');
+  String get locationPermissionTitle => _t('إذن الموقع مطلوب', 'Location Permission Needed');
+  String get locationPermissionMsg => _t('يحتاج التطبيق إلى الوصول لموقعك لإيجاد رحلات قريبة منك.', 'This app needs your location to find rides near you.');
+  String get locationServiceDisabled => _t('خدمة الموقع معطلة', 'Location service is disabled');
+  String get enableLocation => _t('تفعيل الموقع', 'Enable Location');
+  String get openSettings => _t('فتح الإعدادات', 'Open Settings');
+  String get whereToGo => _t('إلى أين؟', 'Where to go?');
+  String get currentLocation => _t('موقعي الحالي', 'Current Location');
+
+  // ── Home Quick Actions ────────────────────────────────────────────────────
+  String get fastAndReliable => _t('سريع وموثوق', 'Fast & Reliable');
+  String get sendAndReceive => _t('أرسل واستقبل', 'Send & Receive');
+  String get bookAhead => _t('احجز مسبقاً', 'Book Ahead');
+  String get enterDestinationFirst => _t('الرجاء إدخال الوجهة أولاً', 'Please enter a destination first');
+
+  // ── Splash ────────────────────────────────────────────────────────────────
+  String get tagline => _t('رحلتك، بيدك', 'Your ride, your way');
+  String get splashTagline => _t('رحلات موثوقة لكل وجهة', 'Reliable journeys for every destination');
+  String get splashPreparingRide => _t('جاري تجهيز رحلتك', 'PREPARING YOUR RIDE');
+
+  // ── Settings ──────────────────────────────────────────────────────────────
+  String get changeLanguage => _t('تغيير اللغة', 'Change Language');
+  String get switchToEnglish => _t('التبديل إلى الإنجليزية', 'Switch to English');
+  String get switchToArabic => _t('التبديل إلى العربية', 'Switch to Arabic');
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

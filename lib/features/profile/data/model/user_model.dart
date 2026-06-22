@@ -3,6 +3,7 @@ class UserModel {
   final String name;
   final String? phone;
   final String? email;
+  final String? avatarUrl;
   final String role;
   final DateTime? createdAt;
 
@@ -11,6 +12,7 @@ class UserModel {
     required this.name,
     this.phone,
     this.email,
+    this.avatarUrl,
     required this.role,
     this.createdAt,
   });
@@ -21,6 +23,7 @@ class UserModel {
       name: json['name'],
       phone: json['phone'],
       email: json['email'],
+      avatarUrl: json['avatar_url'],
       role: json['role'],
       createdAt: json['created_at'] != null
           ? DateTime.parse(json['created_at'])
@@ -34,6 +37,7 @@ class UserModel {
       'name': name,
       'phone': phone,
       'email': email,
+      'avatar_url': avatarUrl,
       'role': role,
       'created_at': createdAt?.toIso8601String(),
     };
@@ -50,6 +54,7 @@ class UserModel {
       name: name ?? this.name,
       phone: phone ?? this.phone,
       email: email,
+      avatarUrl: avatarUrl ?? this.avatarUrl,
       role: role ?? this.role,
       createdAt: createdAt,
     );

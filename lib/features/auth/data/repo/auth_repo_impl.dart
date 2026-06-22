@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:dartz/dartz.dart';
 import 'package:darp_app/core/errors/exceptions.dart';
 import 'package:darp_app/core/errors/failures.dart';
@@ -38,11 +39,11 @@ class AuthRepoImpl implements AuthRepo {
           await _client.from('users').select().eq('id', userId).single();
       return right(AuthModel.fromJson(data));
     } on AuthException catch (e) {
-      handleAuthException(e);
+      return left(failureFromAuthException(e));
     } on PostgrestException catch (e) {
-      handlePostgrestException(e);
-    } on ServerException catch (e) {
-      return left(ServerFailure(e.message));
+      return left(failureFromPostgrestException(e));
+    } on SocketException catch (e) {
+      return left(failureFromSocketException(e));
     } catch (_) {
       return left(const UnknownFailure());
     }
@@ -78,11 +79,11 @@ class AuthRepoImpl implements AuthRepo {
       await _client.from('users').insert(userData);
       return right(AuthModel.fromJson(userData));
     } on AuthException catch (e) {
-      handleAuthException(e);
+      return left(failureFromAuthException(e));
     } on PostgrestException catch (e) {
-      handlePostgrestException(e);
-    } on ServerException catch (e) {
-      return left(ServerFailure(e.message));
+      return left(failureFromPostgrestException(e));
+    } on SocketException catch (e) {
+      return left(failureFromSocketException(e));
     } catch (_) {
       return left(const UnknownFailure());
     }
@@ -94,9 +95,9 @@ class AuthRepoImpl implements AuthRepo {
       await _client.auth.signOut();
       return right(null);
     } on AuthException catch (e) {
-      handleAuthException(e);
-    } on ServerException catch (e) {
-      return left(ServerFailure(e.message));
+      return left(failureFromAuthException(e));
+    } on SocketException catch (e) {
+      return left(failureFromSocketException(e));
     } catch (_) {
       return left(const UnknownFailure());
     }
@@ -108,9 +109,9 @@ class AuthRepoImpl implements AuthRepo {
       await _client.auth.resetPasswordForEmail(email);
       return right(null);
     } on AuthException catch (e) {
-      handleAuthException(e);
-    } on ServerException catch (e) {
-      return left(ServerFailure(e.message));
+      return left(failureFromAuthException(e));
+    } on SocketException catch (e) {
+      return left(failureFromSocketException(e));
     } catch (_) {
       return left(const UnknownFailure());
     }
@@ -129,9 +130,9 @@ class AuthRepoImpl implements AuthRepo {
       );
       return right(null);
     } on AuthException catch (e) {
-      handleAuthException(e);
-    } on ServerException catch (e) {
-      return left(ServerFailure(e.message));
+      return left(failureFromAuthException(e));
+    } on SocketException catch (e) {
+      return left(failureFromSocketException(e));
     } catch (_) {
       return left(const UnknownFailure());
     }
@@ -144,9 +145,9 @@ class AuthRepoImpl implements AuthRepo {
       await _client.auth.updateUser(UserAttributes(password: newPassword));
       return right(null);
     } on AuthException catch (e) {
-      handleAuthException(e);
-    } on ServerException catch (e) {
-      return left(ServerFailure(e.message));
+      return left(failureFromAuthException(e));
+    } on SocketException catch (e) {
+      return left(failureFromSocketException(e));
     } catch (_) {
       return left(const UnknownFailure());
     }

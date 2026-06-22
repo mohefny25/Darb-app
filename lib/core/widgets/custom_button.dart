@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants/app_colors.dart';
 
 class CustomButton extends StatelessWidget {
@@ -18,17 +19,17 @@ class CustomButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 56,
+      height: 56.h,
       width: double.infinity,
       child: DecoratedBox(
         decoration: BoxDecoration(
           gradient: AppColors.primaryGradient,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(16.r),
           boxShadow: [
             BoxShadow(
               color: AppColors.shadow,
-              blurRadius: 18,
-              offset: const Offset(0, 10),
+              blurRadius: 18.r,
+              offset: Offset(0, 10.h),
             ),
           ],
         ),
@@ -38,14 +39,14 @@ class CustomButton extends StatelessWidget {
             backgroundColor: Colors.transparent,
             shadowColor: Colors.transparent,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(16.r),
             ),
           ),
           child: isLoading
-              ? const SizedBox(
-                  width: 22,
-                  height: 22,
-                  child: CircularProgressIndicator(
+              ? SizedBox(
+                  width: 22.r,
+                  height: 22.r,
+                  child: const CircularProgressIndicator(
                     strokeWidth: 2,
                     color: AppColors.textPrimary,
                   ),
@@ -55,15 +56,15 @@ class CustomButton extends StatelessWidget {
                   children: [
                     Text(
                       text,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.textPrimary,
-                        fontSize: 16,
+                        fontSize: 16.sp,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
                     if (icon != null) ...[
-                      const SizedBox(width: 10),
-                      Icon(icon, color: AppColors.textPrimary, size: 20),
+                      SizedBox(width: 10.w),
+                      Icon(icon, color: AppColors.textPrimary, size: 20.r),
                     ],
                   ],
                 ),

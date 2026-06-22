@@ -5,6 +5,7 @@ class RatingModel {
   final String toUser;
   final int rating;
   final String? comment;
+  final List<String>? tags;
   final DateTime? createdAt;
 
   RatingModel({
@@ -14,6 +15,7 @@ class RatingModel {
     required this.toUser,
     required this.rating,
     this.comment,
+    this.tags,
     this.createdAt,
   });
 
@@ -25,7 +27,10 @@ class RatingModel {
       toUser: json['to_user'],
       rating: json['rating'],
       comment: json['comment'],
-      createdAt: DateTime.parse(json['created_at']),
+      tags: (json['tags'] as List?)?.cast<String>(),
+      createdAt: json['created_at'] != null
+          ? DateTime.parse(json['created_at'])
+          : null,
     );
   }
 
@@ -36,6 +41,7 @@ class RatingModel {
       'to_user': toUser,
       'rating': rating,
       'comment': comment,
+      'tags': tags,
     };
   }
 }

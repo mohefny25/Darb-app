@@ -11,6 +11,7 @@ import 'package:darp_app/features/auth/presentation/cubit/auth_cubit/auth_cubit.
 import 'package:darp_app/features/auth/presentation/cubit/auth_cubit/auth_states.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -46,7 +47,7 @@ class _LoginScreenState extends State<LoginScreen> {
         content: const Text('Coming soon!'),
         backgroundColor: AppColors.textSecondary,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
       ),
     );
   }
@@ -54,12 +55,11 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final sh = MediaQuery.of(context).size.height;
 
     return BlocListener<AuthCubit, AuthState>(
       listener: (context, state) {
         if (state is LoginSuccessState) {
-          context.go(RoutePaths.test);
+          context.go(RoutePaths.home);
         } else if (state is LoginErrorState) {
           ScaffoldMessenger.of(context)
             ..hideCurrentSnackBar()
@@ -69,7 +69,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 backgroundColor: AppColors.error,
                 behavior: SnackBarBehavior.floating,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(12.r),
                 ),
               ),
             );
@@ -79,7 +79,7 @@ class _LoginScreenState extends State<LoginScreen> {
         backgroundColor: AppColors.scaffoldBackground,
         body: SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
+            padding: EdgeInsets.symmetric(horizontal: 24.w),
             child: Form(
               key: _formKey,
               child: Column(
@@ -89,30 +89,30 @@ class _LoginScreenState extends State<LoginScreen> {
                     alignment: AlignmentDirectional.topStart,
                     child: const LanguageToggleButton(),
                   ),
-                  SizedBox(height: sh * 0.02),
+                  SizedBox(height: 16.h),
 
-                  Image.asset(AppImages.logo, height: (sh * 0.11).clamp(65, 100)),
-                  SizedBox(height: sh * 0.045),
+                  Image.asset(AppImages.logo, height: 90.h),
+                  SizedBox(height: 36.h),
 
                   Text(
                     l10n.welcomeBack,
                     style: AppTextStyles.s30w700(context).copyWith(
                       color: AppColors.textPrimary,
-                      fontSize: (sh * 0.042).clamp(22, 32),
+                      fontSize: 28.sp,
                     ),
                     textAlign: TextAlign.center,
                   ),
-                  SizedBox(height: sh * 0.01),
+                  SizedBox(height: 8.h),
                   Text(
                     l10n.welcomeBackSubtitle,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.textSecondary,
-                      fontSize: 14,
+                      fontSize: 14.sp,
                       height: 1.5,
                     ),
                     textAlign: TextAlign.center,
                   ),
-                  SizedBox(height: sh * 0.045),
+                  SizedBox(height: 36.h),
 
                   CustomTextField(
                     label: l10n.phoneOrEmail,
@@ -124,7 +124,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       return null;
                     },
                   ),
-                  SizedBox(height: sh * 0.02),
+                  SizedBox(height: 16.h),
                   CustomTextField(
                     label: l10n.password,
                     hint: l10n.enterPassword,
@@ -136,7 +136,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       return null;
                     },
                   ),
-                  SizedBox(height: sh * 0.035),
+                  SizedBox(height: 28.h),
 
                   BlocBuilder<AuthCubit, AuthState>(
                     builder: (context, state) => CustomButton(
@@ -146,10 +146,10 @@ class _LoginScreenState extends State<LoginScreen> {
                       onPressed: _submit,
                     ),
                   ),
-                  SizedBox(height: sh * 0.035),
+                  SizedBox(height: 28.h),
 
                   _OrDivider(label: l10n.orContinueWith),
-                  SizedBox(height: sh * 0.025),
+                  SizedBox(height: 20.h),
 
                   Row(
                     children: [
@@ -160,7 +160,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           onPressed: _showComingSoon,
                         ),
                       ),
-                      const SizedBox(width: 16),
+                      SizedBox(width: 16.w),
                       Expanded(
                         child: CustomSocialButton(
                           label: l10n.apple,
@@ -170,31 +170,31 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ],
                   ),
-                  SizedBox(height: sh * 0.04),
+                  SizedBox(height: 32.h),
 
                   GestureDetector(
                     onTap: () => context.push(RoutePaths.register),
                     child: RichText(
                       text: TextSpan(
                         text: '${l10n.dontHaveAccount} ',
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppColors.textSecondary,
-                          fontSize: 14,
+                          fontSize: 14.sp,
                         ),
                         children: [
                           TextSpan(
                             text: l10n.signUp,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: AppColors.primary,
                               fontWeight: FontWeight.w700,
-                              fontSize: 14,
+                              fontSize: 14.sp,
                             ),
                           ),
                         ],
                       ),
                     ),
                   ),
-                  SizedBox(height: sh * 0.04),
+                  SizedBox(height: 32.h),
                 ],
               ),
             ),
@@ -215,12 +215,12 @@ class _OrDivider extends StatelessWidget {
       children: [
         const Expanded(child: Divider(color: AppColors.border, thickness: 1.5)),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14),
+          padding: EdgeInsets.symmetric(horizontal: 14.w),
           child: Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               color: AppColors.textSecondary,
-              fontSize: 12,
+              fontSize: 12.sp,
               fontWeight: FontWeight.w500,
             ),
           ),
