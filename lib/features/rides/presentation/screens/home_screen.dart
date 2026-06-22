@@ -1,3 +1,5 @@
+import 'package:darp_app/core/constants/app_colors.dart';
+import 'package:darp_app/core/localization/localization_claude.dart';
 import 'package:darp_app/core/routes/route_paths.dart';
 import 'package:darp_app/core/services/location_service.dart';
 import 'package:darp_app/core/widgets/app_bottom_nav_bar.dart';
@@ -13,6 +15,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_map/flutter_map.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -61,7 +64,20 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _navigateToConfirmation() {
-    if (_destinationAddress.trim().isEmpty) return;
+    final l10n = AppLocalizations.of(context);
+    if (_destinationAddress.trim().isEmpty) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(
+          content: Text(l10n.enterDestinationFirst),
+          backgroundColor: AppColors.error,
+          behavior: SnackBarBehavior.floating,
+          margin: EdgeInsets.fromLTRB(20.w, 0, 20.w, 100.h),
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14.r)),
+        ));
+      return;
+    }
     context.push(
       RoutePaths.rideConfirmation,
       extra: {

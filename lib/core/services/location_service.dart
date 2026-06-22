@@ -106,14 +106,39 @@ class LocationService {
     return '${lat.toStringAsFixed(5)}, ${lng.toStringAsFixed(5)}';
   }
 
-  // ── Nominatim Forward Search ──────────────────────────────────────────────
+  // Egypt bounding box: SW(22.0, 24.7) → NE(31.83, 37.0)
+  static const _egyptW = 24.7;
+  static const _egyptE = 37.0;
+  static const _egyptS = 22.0;
+  static const _egyptN = 31.83;
 
-  static Future<List<LocationResult>> searchPlaces(String query) async {
+  // ── Nominatim Forward Search ──────────────────────────────────────────────
+  // Pass [near] to bias results towards the user's current location.
+  static Future<List<LocationResult>> searchPlaces(
+    String query, {
+    LatLng? near,
+  }) async {
     if (query.trim().length < 2) return [];
     try {
+      // Narrow viewbox around user (±0.4°) for local bias; fall back to Egypt.
+      final double w, n, e, s;
+      if (near != null) {
+        const pad = 0.4;
+        w = (near.longitude - pad).clamp(_egyptW, _egyptE);
+        n = (near.latitude + pad).clamp(_egyptS, _egyptN);
+        e = (near.longitude + pad).clamp(_egyptW, _egyptE);
+        s = (near.latitude - pad).clamp(_egyptS, _egyptN);
+      } else {
+        w = _egyptW; n = _egyptN; e = _egyptE; s = _egyptS;
+      }
+
       final uri = Uri.parse(
         'https://nominatim.openstreetmap.org/search'
-        '?format=json&q=${Uri.encodeComponent(query)}&limit=6',
+        '?format=json'
+        '&q=${Uri.encodeComponent(query)}'
+        '&limit=6'
+        '&countrycodes=eg'
+        '&viewbox=$w,$n,$e,$s',
       );
       final response = await http
           .get(uri, headers: {'User-Agent': _userAgent, 'Accept-Language': 'ar,en'})

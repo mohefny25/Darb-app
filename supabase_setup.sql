@@ -135,7 +135,19 @@ create policy "chat_insert_own" on public.chat_messages
   for insert to authenticated
   with check (auth.uid() = sender_id);
 
--- ─── 13. Storage: avatars bucket ──────────────────────────────────────────
+-- ─── 13. Driver live location columns ────────────────────────────────────
+
+alter table public.rides
+  add column if not exists driver_lat double precision,
+  add column if not exists driver_lng double precision;
+
+-- Allow riders to read driver_lat/lng on their own rides
+drop policy if exists "rides_select_driver_location" on public.rides;
+
+-- Enable Realtime on rides so clients receive live updates
+alter publication supabase_realtime add table public.rides;
+
+-- ─── 14. Storage: avatars bucket ──────────────────────────────────────────
 
 insert into storage.buckets (id, name, public)
 values ('avatars', 'avatars', true)

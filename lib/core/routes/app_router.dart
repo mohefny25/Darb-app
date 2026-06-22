@@ -173,6 +173,12 @@ final router = GoRouter(
           child: RideConfirmationScreen(
             pickup: extra['pickup'] as String? ?? '',
             destination: extra['destination'] as String? ?? '',
+            pickupLat: (extra['pickupLat'] as num?)?.toDouble() ?? 30.0444,
+            pickupLng: (extra['pickupLng'] as num?)?.toDouble() ?? 31.2357,
+            destinationLat:
+                (extra['destinationLat'] as num?)?.toDouble() ?? 30.0444,
+            destinationLng:
+                (extra['destinationLng'] as num?)?.toDouble() ?? 31.2357,
           ),
         );
       },

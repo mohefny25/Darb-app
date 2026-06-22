@@ -194,10 +194,31 @@ class AppLocalizations {
   String get arrivingIn => _t('الوصول خلال', 'Arriving in');
   String get message => _t('رسالة', 'Message');
   String get call => _t('اتصال', 'Call');
+  String get chat => _t('محادثة', 'Chat');
   String get liveTracking => _t('تتبع مباشر', 'LIVE');
   String get endTrip => _t('إنهاء الرحلة', 'End Trip');
   String get payment => _t('الدفع', 'Payment');
   String get driver => _t('السائق', 'Driver');
+
+  // ── Ride Confirmation ─────────────────────────────────────────────────────
+  String get confirmRide => _t('تأكيد الرحلة', 'Confirm Ride');
+  String get driverNotes => _t('ملاحظات للسائق', 'Driver Notes');
+  String get driverNotesHint => _t("أضف تعليقاً للسائق (مثال: 'انتظرني عند الزاوية')", "Add a note for the driver (e.g., 'Wait at the corner')");
+  String get passengers => _t('الركاب', 'Passengers');
+  String get estimatedDistance => _t('المسافة التقديرية', 'Est. Distance');
+  String get estimatedTime => _t('الوقت التقديري', 'Est. Time');
+  String get km => _t('كم', 'km');
+  String get min => _t('دقيقة', 'min');
+
+  // ── Active Ride – Quick Messages ──────────────────────────────────────────
+  String get quickMsgWhereAreYou => _t('أين أنت؟', 'Where are you?');
+  String get quickMsgHowLong => _t('كم دقيقة تبقى؟', 'How much longer?');
+  String get quickMsgImWaiting => _t('أنا في انتظارك', "I'm waiting");
+  String get quickMsgYouAreLate => _t('أنت متأخر', "You're late");
+  String get quickMsgAreYouNear => _t('هل أنت قريب؟', 'Are you near?');
+  String get messageSentToDriver => _t('تم إرسال الرسالة للسائق', 'Message sent to driver');
+  String get trackingYourRide => _t('تتبع رحلتك', 'Tracking your ride');
+  String get driverIsOnTheWay => _t('السائق في الطريق إليك', 'Driver is on the way');
 
   // ── Trip Completed ────────────────────────────────────────────────────────
   String get tripCompleted => _t('اكتملت الرحلة', 'Trip Completed');
@@ -239,6 +260,7 @@ class AppLocalizations {
   String get sendAndReceive => _t('أرسل واستقبل', 'Send & Receive');
   String get bookAhead => _t('احجز مسبقاً', 'Book Ahead');
   String get enterDestinationFirst => _t('الرجاء إدخال الوجهة أولاً', 'Please enter a destination first');
+  String get comingSoon => _t('قريباً', 'Coming Soon');
 
   // ── Splash ────────────────────────────────────────────────────────────────
   String get tagline => _t('رحلتك، بيدك', 'Your ride, your way');

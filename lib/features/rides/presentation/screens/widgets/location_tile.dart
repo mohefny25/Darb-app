@@ -52,19 +52,19 @@ class LocationTile extends StatelessWidget {
                     ),
                   ),
           ),
-          if (onConfirm != null)
-            GestureDetector(
-              onTap: onConfirm,
-              child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-                decoration: BoxDecoration(
-                  color: AppColors.primary,
-                  borderRadius: BorderRadius.circular(12.r),
-                ),
-                child: Icon(Icons.arrow_forward_rounded,
-                    color: Colors.white, size: 16.r),
-              ),
-            ),
+          // if (onConfirm != null)
+          //   GestureDetector(
+          //     onTap: onConfirm,
+          //     child: Container(
+          //       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+          //       decoration: BoxDecoration(
+          //         color: AppColors.primary,
+          //         borderRadius: BorderRadius.circular(12.r),
+          //       ),
+          //       child: Icon(Icons.arrow_forward_rounded,
+          //           color: Colors.white, size: 16.r),
+          //     ),
+          //   ),
         ],
       ),
     );

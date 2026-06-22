@@ -27,6 +27,7 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
   final _searchController = TextEditingController();
 
   LatLng _center = LocationService.defaultCenter;
+  LatLng? _userPosition;
   String _address = '';
   bool _loading = false;
   bool _searchLoading = false;
@@ -108,7 +109,7 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
     if (position != null) {
       final latLng = LatLng(position.latitude, position.longitude);
       _mapController.move(latLng, 16);
-      setState(() => _center = latLng);
+      setState(() { _center = latLng; _userPosition = latLng; });
       _reverseGeocode(latLng);
     } else {
       setState(() => _loading = false);
@@ -159,7 +160,10 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
     }
     setState(() => _searchLoading = true);
     _searchTimer = Timer(const Duration(milliseconds: 500), () async {
-      final results = await LocationService.searchPlaces(query);
+      final results = await LocationService.searchPlaces(
+        query,
+        near: _userPosition ?? widget.initialPosition,
+      );
       if (mounted) setState(() { _suggestions = results; _searchLoading = false; });
     });
   }
@@ -200,6 +204,12 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
               initialCenter: _center,
               initialZoom: 15.0,
               onMapEvent: _onMapEvent,
+              cameraConstraint: CameraConstraint.containCenter(
+                bounds: LatLngBounds(
+                  const LatLng(22.0, 24.7),
+                  const LatLng(31.83, 37.0),
+                ),
+              ),
             ),
             children: [
               TileLayer(
