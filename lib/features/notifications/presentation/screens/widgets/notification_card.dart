@@ -64,12 +64,12 @@ class NotificationCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: notification.isRead
               ? AppColors.card
-              : AppColors.primary.withOpacity(0.04),
+              : AppColors.primary.withValues(alpha: 0.04),
           borderRadius: BorderRadius.circular(16.r),
           border: Border.all(
             color: notification.isRead
                 ? AppColors.border
-                : AppColors.primary.withOpacity(0.2),
+                : AppColors.primary.withValues(alpha: 0.2),
             width: 1.5,
           ),
         ),
@@ -80,7 +80,7 @@ class NotificationCard extends StatelessWidget {
               width: 44.r,
               height: 44.r,
               decoration: BoxDecoration(
-                color: _iconColor.withOpacity(0.12),
+                color: _iconColor.withValues(alpha: 0.12),
                 shape: BoxShape.circle,
               ),
               child: Icon(_icon, color: _iconColor, size: 22.r),

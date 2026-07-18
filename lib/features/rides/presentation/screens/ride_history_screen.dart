@@ -156,7 +156,7 @@ class _RideHistoryScreenState extends State<RideHistoryScreen> {
                     return ListView.separated(
                       padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 24.h),
                       itemCount: filtered.length,
-                      separatorBuilder: (_, __) =>
+                      separatorBuilder: (_, _) =>
                           SizedBox(height: 12.h),
                       itemBuilder: (_, i) =>
                           RideHistoryItem(ride: filtered[i]),

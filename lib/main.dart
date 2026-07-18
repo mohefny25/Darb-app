@@ -18,7 +18,7 @@ void main() async {
   await dotenv.load(fileName: ".env");
   await Supabase.initialize(
     url: dotenv.env['Supabase_URL']!,
-    anonKey: dotenv.env['Supabase_anonKey']!,
+    publishableKey: dotenv.env['Supabase_anonKey']!,
   );
 
   // Load saved language; default to Arabic

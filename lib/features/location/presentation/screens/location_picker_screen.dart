@@ -364,7 +364,7 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
                         shrinkWrap: true,
                         padding: EdgeInsets.symmetric(vertical: 6.h),
                         itemCount: _suggestions.length,
-                        separatorBuilder: (_, __) =>
+                        separatorBuilder: (_, _) =>
                             const Divider(height: 1, indent: 52),
                         itemBuilder: (_, i) {
                           final s = _suggestions[i];
